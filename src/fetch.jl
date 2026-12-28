@@ -183,7 +183,8 @@ end
 """
 Baixa todos os arquivos de um período (UF, ano, mês), incluindo partições
 por sufixo (caso do SIA-PA). Para cada sufixo, tenta as URLs candidatas em
-ordem; sufixos vazios ("") que falham em todas as URLs encerram o período.
+ordem. O arquivo base (sufixo "") e as partições são excludentes: um mês
+particionado só tem `a`, `b`, … (`PASP2301a.dbc`, sem `PASP2301.dbc`).
 """
 function _baixar_periodo(f::FonteDATASUS, uf, ano, mes; cache, verbose)
     encontrados = Pair{String,String}[]   # caminho => URL de onde veio
@@ -225,8 +226,9 @@ function _baixar_periodo(f::FonteDATASUS, uf, ano, mes; cache, verbose)
                 break
             end
         end
-        # Partições são contíguas: se "b" não existe, "c" também não.
-        achou || break
+        # Com o arquivo base, o mês está completo; sem ele, pode estar em
+        # partições. Estas são contíguas: se "b" não existe, "c" também não.
+        achou == isempty(sufixo) && break
     end
     return encontrados
 end

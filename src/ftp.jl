@@ -299,6 +299,11 @@ ignora o cache.
     baixar(sistema, uf; anos, meses = nothing) -> Vector{String}
 
 Forma plural: baixa vários períodos em paralelo (`asyncmap`).
+
+O DATASUS divide os meses grandes do SIA em partições (`PASP2301a.dbc`,
+`PASP2301b.dbc`, …). A forma plural devolve todas, na ordem; a de um arquivo
+só (`ano`, `mes`) lança `ArgumentError` nesses meses, porque devolver uma
+partição seria devolver um mês incompleto.
 """
 function baixar(sistema::Symbol, uf::AbstractString;
                 ano::Union{Nothing,Int} = nothing,
@@ -309,12 +314,53 @@ function baixar(sistema::Symbol, uf::AbstractString;
     if anos !== nothing
         pares = meses === nothing ? [(a, nothing) for a in anos] :
                 [(a, m) for a in anos for m in meses]
-        return asyncmap(pares; ntasks = 4) do (a, m)
-            baixar(sistema, uf; ano = a, mes = m, forcar = forcar,
-                   quieto = quieto)
+        listas = asyncmap(pares; ntasks = 4) do (a, m)
+            try
+                [_baixar_um(sistema, uf; ano = a, mes = m, forcar, quieto)]
+            catch e
+                (sistema === :sia && _eh_ausente(e)) || rethrow()
+                ps = _baixar_particoes(url_arquivo(sistema, uf; ano = a, mes = m);
+                                       forcar, quieto)
+                isempty(ps) && rethrow()
+                ps
+            end
         end
+        return reduce(vcat, listas; init = String[])
     end
 
+    try
+        return _baixar_um(sistema, uf; ano, mes, forcar, quieto)
+    catch e
+        (sistema === :sia && _eh_ausente(e)) || rethrow()
+        _confere_particionado(url_arquivo(sistema, uf; ano, mes))
+        rethrow()
+    end
+end
+
+# as partições (a, b, …) de um mês do SIA que não tem o arquivo base;
+# vazio se não houver nenhuma
+function _baixar_particoes(url::AbstractString; forcar::Bool = false, quieto::Bool = false)
+    caminhos = String[]
+    for s in fonte(:SIA_PA).sufixos
+        isempty(s) && continue
+        c = baixar_url(_inserir_sufixo(url, s); cache = !forcar, verbose = !quieto)
+        c === nothing && break
+        push!(caminhos, c)
+    end
+    return caminhos
+end
+
+function _confere_particionado(url::AbstractString)
+    _tamanho_remoto(_inserir_sufixo(url, "a")) === nothing && return nothing
+    throw(ArgumentError(
+        "$(basename(url)) não existe: o DATASUS dividiu esse mês em partições " *
+        "($(basename(_inserir_sufixo(url, "a"))), …). Use a forma plural, que devolve " *
+        "todas — baixar(:sia, uf; anos = ano, meses = mes) —, ou fetch_datasus(:SIA_PA; …)"))
+end
+
+function _baixar_um(sistema::Symbol, uf::AbstractString;
+                    ano::Union{Nothing,Int}, mes::Union{Nothing,Int},
+                    forcar::Bool, quieto::Bool)
     u = url_arquivo(sistema, uf; ano = ano, mes = mes)
     t = _resolve_travado(u)                    # restaurar_dados
     t === nothing || return t
