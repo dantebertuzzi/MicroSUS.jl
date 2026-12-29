@@ -9,6 +9,29 @@ fixes bump the patch version, following Julia's `^0.x.y` compatibility rules.
 
 ## [Unreleased]
 
+### Added
+
+- Nove agravos do SINAN, 57 ao todo: aids em adultos e em crianças
+  (`:aids_adulto`, `:aids_crianca`), HIV em adultos, crianças, gestantes e
+  crianças expostas (`:hiv_adulto`, `:hiv_crianca`, `:hiv_gestante`,
+  `:hiv_crianca_exposta`), doença de Creutzfeldt-Jakob
+  (`:creutzfeldt_jakob`), rotavírus (`:rotavirus`) e esporotricose em cães e
+  gatos (`:esporotricose_animal`, epizootias). Cada um é aceito por
+  `baixar_sinan`/`url_sinan` e é uma fonte `:SINAN_*` de `fetch_datasus`, com
+  o núcleo comum das fichas padronizado; `CLASSI_FIN`, `CRITERIO` e
+  `EVOLUCAO` ficam com o código cru. Nos arquivos de aids, os casos vindos do
+  SIM e do Siscel/Siclom não têm `ID_AGRAVO` — ver `ORIGEM`, no guia de
+  download.
+
+### Fixed
+
+- `:SINAN_TETANO_NEONATAL` começa em 2007, e não em 2014: o DATASUS publica
+  `TETNBR07`–`TETNBR13`, e pedi-los gerava um aviso de ano fora da cobertura.
+
+### Documentation
+
+- Cobertura dos agravos do SINAN reconferida no FTP em 28/12/2026.
+
 ## [0.5.2] - 2026-12-28
 
 Só correções. A principal: `fetch_datasus(:SIA_PA)` devolvia resultados

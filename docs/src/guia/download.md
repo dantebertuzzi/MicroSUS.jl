@@ -72,61 +72,82 @@ automaticamente em `PRELIM/` quando o consolidado não existe.
 
 ### Agravos disponíveis
 
-Cobertura verificada no FTP do DATASUS em 03/10/2026. "Consolidado até" é o
+Cobertura verificada no FTP do DATASUS em 28/12/2026. "Consolidado até" é o
 último ano em `FINAIS/`; os seguintes só existem em `PRELIM/` (ver
 [Dados preliminares](#Dados-preliminares)). Um ano que falta no meio da série
 é pulado por `fetch_datasus` com um aviso.
 
 | agravo | `fetch_datasus` | arquivo | anos no FTP | observação |
 |---|---|---|---|---|
-| `:acidente_biologico` — Acidente de trabalho com exposição a material biológico | `:SINAN_ACIDENTE_BIOLOGICO` | `ACBIBR{aa}` | 2006–2025 | consolidado até 2022 |
-| `:acidente_trabalho` — Acidente de trabalho grave | `:SINAN_ACIDENTE_TRABALHO` | `ACGRBR{aa}` | 2006–2025 | consolidado até 2022 |
-| `:acidente_animais` — Acidente por animais peçonhentos | `:SINAN_ACIDENTE_ANIMAIS` | `ANIMBR{aa}` | 2007–2025 | consolidado até 2022 |
-| `:atendimento_antirrabico` — Atendimento antirrábico | `:SINAN_ATENDIMENTO_ANTIRRABICO` | `ANTRBR{aa}` | 2006–2025 | consolidado até 2024 |
-| `:botulismo` — Botulismo | `:SINAN_BOTULISMO` | `BOTUBR{aa}` | 2007–2025 | consolidado até 2024 |
-| `:cancer_trabalho` — Câncer relacionado ao trabalho | `:SINAN_CANCER_TRABALHO` | `CANCBR{aa}` | 2007–2025 | consolidado até 2022 |
+| `:acidente_biologico` — Acidente de trabalho com exposição a material biológico | `:SINAN_ACIDENTE_BIOLOGICO` | `ACBIBR{aa}` | 2006–2026 | consolidado até 2022 |
+| `:acidente_trabalho` — Acidente de trabalho grave | `:SINAN_ACIDENTE_TRABALHO` | `ACGRBR{aa}` | 2006–2026 | consolidado até 2022 |
+| `:aids_adulto` — Aids em adultos | `:SINAN_AIDS_ADULTO` | `AIDABR{aa}` | 2007–2024 | série inteira só em `PRELIM/` |
+| `:aids_crianca` — Aids em crianças | `:SINAN_AIDS_CRIANCA` | `AIDCBR{aa}` | 2007–2024 | série inteira só em `PRELIM/` |
+| `:acidente_animais` — Acidente por animais peçonhentos | `:SINAN_ACIDENTE_ANIMAIS` | `ANIMBR{aa}` | 2007–2026 | consolidado até 2022 |
+| `:atendimento_antirrabico` — Atendimento antirrábico | `:SINAN_ATENDIMENTO_ANTIRRABICO` | `ANTRBR{aa}` | 2006–2026 | consolidado até 2024 |
+| `:botulismo` — Botulismo | `:SINAN_BOTULISMO` | `BOTUBR{aa}` | 2007–2026 | consolidado até 2025 |
+| `:cancer_trabalho` — Câncer relacionado ao trabalho | `:SINAN_CANCER_TRABALHO` | `CANCBR{aa}` | 2007–2026 | consolidado até 2022 |
 | `:chagas` — Doença de Chagas aguda | `:SINAN_CHAGAS` | `CHAGBR{aa}` | 2000–2025 | consolidado até 2022 |
-| `:chikungunya` — Chikungunya | `:SINAN_CHIKUNGUNYA` | `CHIKBR{aa}` | 2014–2025 |  |
+| `:chikungunya` — Chikungunya | `:SINAN_CHIKUNGUNYA` | `CHIKBR{aa}` | 2014–2026 | consolidado até 2025 |
 | `:colera` — Cólera | `:SINAN_COLERA` | `COLEBR{aa}` | 2007–2025 | sem 2023; consolidado até 2022 |
-| `:coqueluche` — Coqueluche | `:SINAN_COQUELUCHE` | `COQUBR{aa}` | 2007–2025 | consolidado até 2022 |
-| `:dengue` — Dengue | `:SINAN_DENGUE` | `DENGBR{aa}` | 2000–2025 |  |
-| `:dermatoses_ocupacionais` — Dermatoses ocupacionais | `:SINAN_DERMATOSES_OCUPACIONAIS` | `DERMBR{aa}` | 2006–2025 | consolidado até 2022 |
-| `:difteria` — Difteria | `:SINAN_DIFTERIA` | `DIFTBR{aa}` | 2007–2025 | consolidado até 2023 |
-| `:esquistossomose` — Esquistossomose | `:SINAN_ESQUISTOSSOMOSE` | `ESQUBR{aa}` | 2007–2025 | consolidado até 2022 |
-| `:exantematicas` — Doenças exantemáticas (sarampo e rubéola) | `:SINAN_EXANTEMATICAS` | `EXANBR{aa}` | 2007–2025 | série inteira só em `PRELIM/` |
-| `:febre_maculosa` — Febre maculosa | `:SINAN_FEBRE_MACULOSA` | `FMACBR{aa}` | 2007–2025 | consolidado até 2021 |
-| `:febre_tifoide` — Febre tifoide | `:SINAN_FEBRE_TIFOIDE` | `FTIFBR{aa}` | 2007–2025 | consolidado até 2024 |
-| `:hanseniase` — Hanseníase | `:SINAN_HANSENIASE` | `HANSBR{aa}` | 2001–2025 | consolidado até 2023 |
-| `:hantavirose` — Hantavirose | `:SINAN_HANTAVIROSE` | `HANTBR{aa}` | 2000–2025 | consolidado até 2024 |
+| `:coqueluche` — Coqueluche | `:SINAN_COQUELUCHE` | `COQUBR{aa}` | 2007–2026 | consolidado até 2022 |
+| `:creutzfeldt_jakob` — Doença de Creutzfeldt-Jakob | `:SINAN_CREUTZFELDT_JAKOB` | `DCRJBR{aa}` | 2007–2024 | consolidado até 2022 |
+| `:dengue` — Dengue | `:SINAN_DENGUE` | `DENGBR{aa}` | 2000–2026 | consolidado até 2025 |
+| `:dermatoses_ocupacionais` — Dermatoses ocupacionais | `:SINAN_DERMATOSES_OCUPACIONAIS` | `DERMBR{aa}` | 2006–2026 | consolidado até 2022 |
+| `:difteria` — Difteria | `:SINAN_DIFTERIA` | `DIFTBR{aa}` | 2007–2026 | consolidado até 2023 |
+| `:esporotricose_animal` — Esporotricose em cães e gatos (epizootia) | `:SINAN_ESPOROTRICOSE_ANIMAL` | `ESPOBR{aa}` | 2013–2022 |  |
+| `:esquistossomose` — Esquistossomose | `:SINAN_ESQUISTOSSOMOSE` | `ESQUBR{aa}` | 2007–2026 | consolidado até 2022 |
+| `:exantematicas` — Doenças exantemáticas (sarampo e rubéola) | `:SINAN_EXANTEMATICAS` | `EXANBR{aa}` | 2007–2026 | série inteira só em `PRELIM/` |
+| `:febre_maculosa` — Febre maculosa | `:SINAN_FEBRE_MACULOSA` | `FMACBR{aa}` | 2007–2026 | consolidado até 2021 |
+| `:febre_tifoide` — Febre tifoide | `:SINAN_FEBRE_TIFOIDE` | `FTIFBR{aa}` | 2007–2026 | consolidado até 2024 |
+| `:hanseniase` — Hanseníase | `:SINAN_HANSENIASE` | `HANSBR{aa}` | 2001–2026 | consolidado até 2023 |
+| `:hantavirose` — Hantavirose | `:SINAN_HANTAVIROSE` | `HANTBR{aa}` | 2000–2026 | consolidado até 2025; há também `HANTBR99` |
 | `:hepatites` — Hepatites virais | `:SINAN_HEPATITES` | `HEPABR{aa}` | 2007–2023 | série inteira só em `PRELIM/` |
-| `:intoxicacao_exogena` — Intoxicação exógena | `:SINAN_INTOXICACAO_EXOGENA` | `IEXOBR{aa}` | 2006–2025 | consolidado até 2022 |
-| `:leishmaniose_visceral` — Leishmaniose visceral | `:SINAN_LEISHMANIOSE_VISCERAL` | `LEIVBR{aa}` | 2000–2025 |  |
-| `:leptospirose` — Leptospirose | `:SINAN_LEPTOSPIROSE` | `LEPTBR{aa}` | 2000–2025 | consolidado até 2024 |
-| `:ler_dort` — LER/DORT | `:SINAN_LER_DORT` | `LERDBR{aa}` | 2006–2025 | consolidado até 2022 |
-| `:leishmaniose_tegumentar` — Leishmaniose tegumentar americana | `:SINAN_LEISHMANIOSE_TEGUMENTAR` | `LTANBR{aa}` | 2000–2025 |  |
-| `:malaria` — Malária | `:SINAN_MALARIA` | `MALABR{aa}` | 2004–2025 | consolidado até 2023 |
-| `:meningite` — Meningite | `:SINAN_MENINGITE` | `MENIBR{aa}` | 2007–2024 | consolidado até 2022 |
-| `:transtornos_mentais_trabalho` — Transtornos mentais relacionados ao trabalho | `:SINAN_TRANSTORNOS_MENTAIS_TRABALHO` | `MENTBR{aa}` | 2006–2025 | consolidado até 2022 |
-| `:tracoma` — Tracoma (notificação) | `:SINAN_TRACOMA` | `NTRABR{aa}` | 2010–2025 | consolidado até 2024 |
-| `:pair` — Perda auditiva induzida por ruído relacionada ao trabalho | `:SINAN_PAIR` | `PAIRBR{aa}` | 2006–2025 | consolidado até 2022 |
+| `:hiv_adulto` — HIV em adultos | `:SINAN_HIV_ADULTO` | `HIVABR{aa}` | 2007–2024 | série inteira só em `PRELIM/` |
+| `:hiv_crianca` — HIV em crianças | `:SINAN_HIV_CRIANCA` | `HIVCBR{aa}` | 2007–2024 | série inteira só em `PRELIM/` |
+| `:hiv_crianca_exposta` — Criança exposta ao HIV | `:SINAN_HIV_CRIANCA_EXPOSTA` | `HIVEBR{aa}` | 2015–2024 | série inteira só em `PRELIM/` |
+| `:hiv_gestante` — HIV em gestante | `:SINAN_HIV_GESTANTE` | `HIVGBR{aa}` | 2007–2024 | série inteira só em `PRELIM/` |
+| `:intoxicacao_exogena` — Intoxicação exógena | `:SINAN_INTOXICACAO_EXOGENA` | `IEXOBR{aa}` | 2006–2026 | consolidado até 2022 |
+| `:leishmaniose_visceral` — Leishmaniose visceral | `:SINAN_LEISHMANIOSE_VISCERAL` | `LEIVBR{aa}` | 2000–2026 | consolidado até 2025 |
+| `:leptospirose` — Leptospirose | `:SINAN_LEPTOSPIROSE` | `LEPTBR{aa}` | 2000–2026 | consolidado até 2024 |
+| `:ler_dort` — LER/DORT | `:SINAN_LER_DORT` | `LERDBR{aa}` | 2006–2026 | consolidado até 2022 |
+| `:leishmaniose_tegumentar` — Leishmaniose tegumentar americana | `:SINAN_LEISHMANIOSE_TEGUMENTAR` | `LTANBR{aa}` | 2000–2026 | consolidado até 2025 |
+| `:malaria` — Malária | `:SINAN_MALARIA` | `MALABR{aa}` | 2004–2026 | consolidado até 2023 |
+| `:meningite` — Meningite | `:SINAN_MENINGITE` | `MENIBR{aa}` | 2007–2026 | consolidado até 2022 |
+| `:transtornos_mentais_trabalho` — Transtornos mentais relacionados ao trabalho | `:SINAN_TRANSTORNOS_MENTAIS_TRABALHO` | `MENTBR{aa}` | 2006–2026 | consolidado até 2022 |
+| `:tracoma` — Tracoma (notificação) | `:SINAN_TRACOMA` | `NTRABR{aa}` | 2010–2026 | consolidado até 2024 |
+| `:pair` — Perda auditiva induzida por ruído relacionada ao trabalho | `:SINAN_PAIR` | `PAIRBR{aa}` | 2006–2026 | consolidado até 2022 |
 | `:peste` — Peste | `:SINAN_PESTE` | `PESTBR{aa}` | 2007–2025 | consolidado até 2024 |
-| `:paralisia_flacida` — Paralisia flácida aguda | `:SINAN_PARALISIA_FLACIDA` | `PFANBR{aa}` | 2007–2025 | consolidado até 2022 |
-| `:pneumoconioses` — Pneumoconioses relacionadas ao trabalho | `:SINAN_PNEUMOCONIOSES` | `PNEUBR{aa}` | 2006–2025 | consolidado até 2022 |
-| `:raiva` — Raiva humana | `:SINAN_RAIVA` | `RAIVBR{aa}` | 2007–2025 | consolidado até 2024 |
-| `:surto_dta` — Surtos de doenças transmitidas por alimentos | `:SINAN_SURTO_DTA` | `SDTABR{aa}` | 2007–2024 | sem 2014; consolidado até 2018 |
-| `:sifilis_adquirida` — Sífilis adquirida | `:SINAN_SIFILIS_ADQUIRIDA` | `SIFABR{aa}` | 2010–2024 | série inteira só em `PRELIM/` |
+| `:paralisia_flacida` — Paralisia flácida aguda | `:SINAN_PARALISIA_FLACIDA` | `PFANBR{aa}` | 2007–2026 | consolidado até 2022 |
+| `:pneumoconioses` — Pneumoconioses relacionadas ao trabalho | `:SINAN_PNEUMOCONIOSES` | `PNEUBR{aa}` | 2006–2026 | consolidado até 2022 |
+| `:raiva` — Raiva humana | `:SINAN_RAIVA` | `RAIVBR{aa}` | 2007–2026 | consolidado até 2024 |
+| `:rotavirus` — Rotavírus | `:SINAN_ROTAVIRUS` | `ROTABR{aa}` | 2009–2026 | consolidado até 2024 |
+| `:surto_dta` — Surtos de doenças transmitidas por alimentos | `:SINAN_SURTO_DTA` | `SDTABR{aa}` | 2007–2026 | sem 2014; consolidado até 2018 |
+| `:sifilis_adquirida` — Sífilis adquirida | `:SINAN_SIFILIS_ADQUIRIDA` | `SIFABR{aa}` | 2010–2025 | série inteira só em `PRELIM/` |
 | `:sifilis_congenita` — Sífilis congênita | `:SINAN_SIFILIS_CONGENITA` | `SIFCBR{aa}` | 2007–2025 | série inteira só em `PRELIM/` |
 | `:sifilis_gestante` — Sífilis em gestante | `:SINAN_SIFILIS_GESTANTE` | `SIFGBR{aa}` | 2007–2025 | série inteira só em `PRELIM/` |
-| `:rubeola_congenita` — Síndrome da rubéola congênita | `:SINAN_RUBEOLA_CONGENITA` | `SRCBR{aa}` | 2007–2025 | série inteira só em `PRELIM/` |
-| `:tetano_acidental` — Tétano acidental | `:SINAN_TETANO_ACIDENTAL` | `TETABR{aa}` | 2007–2025 | consolidado até 2023 |
-| `:tetano_neonatal` — Tétano neonatal | `:SINAN_TETANO_NEONATAL` | `TETNBR{aa}` | 2014–2025 | consolidado até 2021 |
-| `:toxoplasmose_congenita` — Toxoplasmose congênita | `:SINAN_TOXOPLASMOSE_CONGENITA` | `TOXCBR{aa}` | 2019–2025 | consolidado até 2023 |
-| `:toxoplasmose_gestacional` — Toxoplasmose gestacional | `:SINAN_TOXOPLASMOSE_GESTACIONAL` | `TOXGBR{aa}` | 2019–2025 | consolidado até 2023 |
-| `:tracoma_inquerito` — Tracoma (inquérito) | `:SINAN_TRACOMA_INQUERITO` | `TRACBR{aa}` | 2009–2025 | consolidado até 2024 |
-| `:tuberculose` — Tuberculose | `:SINAN_TUBERCULOSE` | `TUBEBR{aa}` | 2001–2025 | consolidado até 2019 |
-| `:varicela` — Varicela | `:SINAN_VARICELA` | `VARCBR{aa}` | 2007–2025 | sem 2020; série inteira só em `PRELIM/` |
+| `:rubeola_congenita` — Síndrome da rubéola congênita | `:SINAN_RUBEOLA_CONGENITA` | `SRCBR{aa}` | 2007–2026 | série inteira só em `PRELIM/` |
+| `:tetano_acidental` — Tétano acidental | `:SINAN_TETANO_ACIDENTAL` | `TETABR{aa}` | 2007–2026 | consolidado até 2023 |
+| `:tetano_neonatal` — Tétano neonatal | `:SINAN_TETANO_NEONATAL` | `TETNBR{aa}` | 2007–2026 | consolidado até 2022 |
+| `:toxoplasmose_congenita` — Toxoplasmose congênita | `:SINAN_TOXOPLASMOSE_CONGENITA` | `TOXCBR{aa}` | 2019–2026 | consolidado até 2023 |
+| `:toxoplasmose_gestacional` — Toxoplasmose gestacional | `:SINAN_TOXOPLASMOSE_GESTACIONAL` | `TOXGBR{aa}` | 2019–2026 | consolidado até 2023 |
+| `:tracoma_inquerito` — Tracoma (inquérito) | `:SINAN_TRACOMA_INQUERITO` | `TRACBR{aa}` | 2009–2026 | consolidado até 2024 |
+| `:tuberculose` — Tuberculose | `:SINAN_TUBERCULOSE` | `TUBEBR{aa}` | 2001–2026 | consolidado até 2019 |
+| `:varicela` — Varicela | `:SINAN_VARICELA` | `VARCBR{aa}` | 2007–2026 | série inteira só em `PRELIM/` |
 | `:violencia` — Violência interpessoal/autoprovocada | `:SINAN_VIOLENCIA` | `VIOLBR{aa}` | 2009–2025 | consolidado até 2024 |
-| `:zika` — Zika | `:SINAN_ZIKA` | `ZIKABR{aa}` | 2015–2025 |  |
+| `:zika` — Zika | `:SINAN_ZIKA` | `ZIKABR{aa}` | 2015–2026 | consolidado até 2025 |
+
+!!! warning "Aids: nem toda linha é uma notificação do SINAN"
+    `AIDABR{aa}` e `AIDCBR{aa}` juntam às notificações os casos achados em
+    outros sistemas. O campo `ORIGEM` diz de onde veio cada um: `1` Sinan,
+    `2` SIM, `3` Siscel/Siclom. Os casos de fora do Sinan são quase metade do
+    `AIDABR24` e vêm sem `ID_AGRAVO`, `DT_NOTIFIC` e `EVOLUCAO`: filtrar por
+    `ID_AGRAVO == "B24"` os descarta.
+
+`:esporotricose_animal` é um registro de **epizootias**, não de pessoas: cada
+linha traz o número de gatos e cães doentes e mortos (`G_D`, `G_M`, `C_D`,
+`C_M`). Para a DCJ e o rotavírus, o Ministério publica notas técnicas com as
+limitações dos dados em `SINAN/DOCS/`, no mesmo FTP.
 
 ## O cache está em dia com o DATASUS?
 

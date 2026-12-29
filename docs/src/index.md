@@ -201,7 +201,7 @@ As duas funções caem automaticamente nas pastas de dados preliminares
 
 #### Agravos do SINAN
 
-São 48 — a tabela completa, com o ano inicial de cada um, está no
+São 57 — a tabela completa, com o ano inicial de cada um, está no
 [guia de download](guia/download.md). [`agravos_sinan`](@ref) devolve a mesma
 lista, e cada agravo é também uma fonte de [`fetch_datasus`](@ref):
 
