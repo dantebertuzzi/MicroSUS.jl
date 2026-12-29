@@ -6,10 +6,6 @@
 
 const FTP_RAIZ = "ftp://ftp.datasus.gov.br/dissemin/publicos"
 
-const UFS = ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA",
-             "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN",
-             "RS", "RO", "RR", "SC", "SP", "SE", "TO"]
-
 """
 Especificação de uma fonte de microdados do DATASUS.
 
@@ -20,8 +16,9 @@ Especificação de uma fonte de microdados do DATASUS.
 - `abrangencia`: `:uf` (um arquivo por UF) ou `:br` (arquivo nacional);
 - `urls`: função `(uf, ano, mes) -> Vector{String}` com as URLs candidatas,
   em ordem de preferência (a primeira que existir é usada);
-- `sufixos`: sufixos de particionamento a tentar além do arquivo base
-  (ex.: SIA-PA divide meses grandes em `PAxxaamma.dbc`, `...b.dbc`, ...);
+- `sufixos`: sufixos de particionamento a tentar quando o arquivo base (`""`)
+  não existe (ex.: SIA-PA divide meses grandes em `PAxxaamma.dbc`,
+  `...b.dbc`, ..., sem um `PAxxaamm.dbc`);
 - `anos`: faixa de anos com cobertura conhecida.
 """
 Base.@kwdef struct FonteDATASUS
@@ -135,7 +132,8 @@ registrar!(FonteDATASUS(
     urls = (uf, ano, mes) -> ano >= 2008 ?
         ["$FTP_RAIZ/SIASUS/200801_/Dados/PA$(uf)$(aa(ano))$(mm(mes)).dbc"] :
         ["$FTP_RAIZ/SIASUS/199407_200712/Dados/PA$(uf)$(aa(ano))$(mm(mes)).dbc"],
-    # Meses volumosos são particionados em PAxxaamma, ...b, ...c
+    # Meses volumosos são particionados em PAxxaamma, ...b, ...c, e nesse
+    # caso o PAxxaamm não existe (SP, MG, RJ, RS e PR, desde 12/2011)
     sufixos = ["", "a", "b", "c", "d", "e"],
     anos = 1994:2100,
 ))

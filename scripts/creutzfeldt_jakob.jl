@@ -19,9 +19,9 @@
 #   insônia familiar fatal) para efeito de comparação.
 #
 # Observações epidemiológicas:
-#   * a DCJ é de notificação compulsória, mas o SINAN não publica arquivo
-#     nacional do agravo no FTP do DATASUS — SIM e SIH são as fontes de
-#     microdados disponíveis;
+#   * a DCJ é de notificação compulsória, e o SINAN publica o agravo no FTP
+#     do DATASUS (DCRJBR{aa}.dbc, 2007 em diante; ID_AGRAVO = A810). Este
+#     script não o usa: o agravo ainda não está no catálogo do MicroSUS;
 #   * o SIM conta ÓBITOS e o SIH conta AIHs (internações), não pacientes
 #     únicos: um mesmo paciente pode aparecer em várias AIHs;
 #   * anos recentes podem vir de bases PRELIM — a coluna PRELIMINAR marca

@@ -168,9 +168,9 @@ Com mais de uma thread (`julia -t auto`), `ler(caminhos)` e `fetch_datasus` leem
 |---|---|---|
 | `DO` | `:sim` | `DOPE2023.dbc` |
 | `DN` | `:sinasc` | `DNBA2022.dbc` |
-| `RD`, `SP` | `:sih` | `RDPE2301.dbc` |
-| `PA` | `:sia` | `PAPE2301.dbc` |
-| `ST`, `LT`, `PF` | `:cnes` | `STPE2301.dbc` |
+| `RD`, `SP`, `RJ`, `ER` | `:sih` | `RDPE2301.dbc` |
+| `PA` | `:sia` | `PAPE2301.dbc`, `PASP2301a.dbc` |
+| `ST`, `PF`, `LT`, `EQ`, `SR`, `HB`, `EP`, `RC`, `IN`, `EE`, `EF`, `GM` | `:cnes` | `STPE2301.dbc` |
 | `DENG`, `CHIK`, `ZIKA`, … | `:sinan` | `DENGBR20.dbc` |
 
 Tipos lógicos disponíveis (para schemas próprios via `Dict`): `:texto`, `:pool`, `:inteiro`, `:float`, `:data_ddmmyyyy` (SIM/SINASC), `:data_yyyymmdd` (SIH e campos `D` do DBF), `:idade_sim`, `:idade_sinan`.
