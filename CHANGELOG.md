@@ -32,6 +32,39 @@ fixes bump the patch version, following Julia's `^0.x.y` compatibility rules.
 
 - Cobertura dos agravos do SINAN reconferida no FTP em 28/12/2026.
 
+## [0.5.2] - 2026-12-28
+
+Só correções. A principal: `fetch_datasus(:SIA_PA)` devolvia resultados
+incompletos para SP, MG, RJ, RS e PR — quem usou essas UFs deve refazer a
+consulta. Atenção também à mudança de tipos em `:SIH_RJ` e `:SIH_ER`.
+
+### Fixed
+
+- `fetch_datasus(:SIA_PA)` não achava os meses que o DATASUS divide em
+  partições. O arquivo base era tentado primeiro e, sem ele, o mês era dado
+  como inexistente — mas um mês particionado só tem `PASP2301a.dbc`,
+  `PASP2301b.dbc`, …, nunca `PASP2301.dbc`. São 323 meses entre 12/2011 e
+  10/2026: SP (167), MG (70), RJ (70), RS (10) e PR (6). Pedidos com várias
+  UFs devolviam o resultado **sem** esses meses, só com o `@warn` de arquivos
+  não encontrados: quem usou `:SIA_PA` com essas UFs deve refazer a consulta.
+  Conferido com SP em 12/2011 (4.555.085 registros, a soma dos cabeçalhos).
+- `baixar(:sia, …)` falhava nos mesmos meses. A forma plural (`anos`, `meses`)
+  devolve todas as partições, na ordem; a de um arquivo só (`ano`, `mes`)
+  lança um `ArgumentError` que diz o que usar.
+- `detecta_sistema` não reconhecia os arquivos das fontes acrescentadas na
+  0.4.1 (`RJ` e `ER` do SIH; `EQ`, `SR`, `HB`, `EP`, `RC`, `IN`, `EE`, `EF` e
+  `GM` do CNES), que eram lidos sem schema. Agora os prefixos vêm do catálogo
+  de fontes. **Muda tipos**: em `:SIH_RJ` e `:SIH_ER`, `DT_INTER` e `DT_SAIDA`
+  (e `NASC`, no RJ) passam de texto a `Date`, e `ANO_CMPT`, `MES_CMPT` e
+  `COD_IDADE` do RJ, a inteiro; as categóricas do schema viram `PooledArray`.
+- `UFS` era definida duas vezes, com o mesmo valor, o que o Julia 1.15 (em
+  desenvolvimento) recusa na precompilação: o pacote não carregava.
+
+### Changed
+
+- Achado o arquivo base de um mês do SIA, as partições não são mais
+  procuradas (os dois nunca coexistem no FTP): uma consulta a menos por mês.
+
 ## [0.5.1] - 2026-11-14
 
 Só desempenho: nenhuma função nova, nenhuma mudança de comportamento, e os
@@ -683,7 +716,8 @@ Mudanças que alteram o resultado de código que já existia:
   `capitulo_cid10`, `eh_agressao`, `decodifica_idade_sim` and
   `decodifica_idade_sinan`.
 
-[Unreleased]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.4.0...v0.4.1

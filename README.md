@@ -168,9 +168,9 @@ With more than one thread (`julia -t auto`), `ler(caminhos)` and `fetch_datasus`
 |---|---|---|
 | `DO` | `:sim` | `DOPE2023.dbc` |
 | `DN` | `:sinasc` | `DNBA2022.dbc` |
-| `RD`, `SP` | `:sih` | `RDPE2301.dbc` |
-| `PA` | `:sia` | `PAPE2301.dbc` |
-| `ST`, `LT`, `PF` | `:cnes` | `STPE2301.dbc` |
+| `RD`, `SP`, `RJ`, `ER` | `:sih` | `RDPE2301.dbc` |
+| `PA` | `:sia` | `PAPE2301.dbc`, `PASP2301a.dbc` |
+| `ST`, `PF`, `LT`, `EQ`, `SR`, `HB`, `EP`, `RC`, `IN`, `EE`, `EF`, `GM` | `:cnes` | `STPE2301.dbc` |
 | `DENG`, `CHIK`, `ZIKA`, … | `:sinan` | `DENGBR20.dbc` |
 
 Available logical types (for custom schemas via `Dict`): `:texto`, `:pool`, `:inteiro`, `:float`, `:data_ddmmyyyy` (SIM/SINASC), `:data_yyyymmdd` (SIH and DBF type `D`), `:idade_sim`, `:idade_sinan`.
@@ -466,7 +466,7 @@ APA and BibTeX. A [`CITATION.bib`](CITATION.bib) is also provided:
   author  = {Bertuzzi, Dante},
   title   = {{MicroSUS.jl}: streaming reader for {DATASUS} public health microdata in {Julia}},
   year    = {2026},
-  version = {0.5.1},
+  version = {0.5.2},
   doi     = {10.5281/zenodo.22164178},
   url     = {https://github.com/dantebertuzzi/MicroSUS.jl},
   note    = {Julia package}
@@ -517,7 +517,7 @@ or a transfer. Two DOIs coexist, and they are not interchangeable:
 | DOI | What it identifies |
 |---|---|
 | [10.5281/zenodo.22164178](https://doi.org/10.5281/zenodo.22164178) | *Concept DOI* — the project as a whole. Always resolves to the newest version; it is what the badge at the top of this README points at. |
-| one per release | Each archived version gets its own: 0.5.0 is [10.5281/zenodo.23144634](https://doi.org/10.5281/zenodo.23144634), 0.4.1 is [10.5281/zenodo.23127560](https://doi.org/10.5281/zenodo.23127560), 0.4.0 is [10.5281/zenodo.23126730](https://doi.org/10.5281/zenodo.23126730), 0.3.1 is [10.5281/zenodo.22164475](https://doi.org/10.5281/zenodo.22164475), 0.3.0 is [10.5281/zenodo.22164179](https://doi.org/10.5281/zenodo.22164179). Zenodo mints a version's DOI only after the release is published, so the newest one is always on the [Zenodo page](https://doi.org/10.5281/zenodo.22164178) before it is here. |
+| one per release | Each archived version gets its own: 0.5.1 is [10.5281/zenodo.24222174](https://doi.org/10.5281/zenodo.24222174), 0.5.0 is [10.5281/zenodo.23144634](https://doi.org/10.5281/zenodo.23144634), 0.4.1 is [10.5281/zenodo.23127560](https://doi.org/10.5281/zenodo.23127560), 0.4.0 is [10.5281/zenodo.23126730](https://doi.org/10.5281/zenodo.23126730), 0.3.1 is [10.5281/zenodo.22164475](https://doi.org/10.5281/zenodo.22164475), 0.3.0 is [10.5281/zenodo.22164179](https://doi.org/10.5281/zenodo.22164179). Zenodo mints a version's DOI only after the release is published, so the newest one is always on the [Zenodo page](https://doi.org/10.5281/zenodo.22164178) before it is here. |
 
 The BibTeX above carries the concept DOI, so it keeps working across releases.
 **In a paper, swap it for the DOI of the version you used**: the concept DOI

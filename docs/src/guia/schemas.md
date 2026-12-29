@@ -9,9 +9,9 @@ arquivo, via [`MicroSUS.detecta_sistema`](@ref):
 |---|---|---|
 | `DO` | `:sim` | `DOPE2023.dbc` |
 | `DN` | `:sinasc` | `DNBA2022.dbc` |
-| `RD`, `SP` | `:sih` | `RDPE2301.dbc` |
-| `PA` | `:sia` | `PAPE2301.dbc` |
-| `ST`, `LT`, `PF` | `:cnes` | `STPE2301.dbc` |
+| `RD`, `SP`, `RJ`, `ER` | `:sih` | `RDPE2301.dbc` |
+| `PA` | `:sia` | `PAPE2301.dbc`, `PASP2301a.dbc` |
+| `ST`, `PF`, `LT`, `EQ`, `SR`, `HB`, `EP`, `RC`, `IN`, `EE`, `EF`, `GM` | `:cnes` | `STPE2301.dbc` |
 
 Se o prefixo não for reconhecido (arquivo renomeado, por exemplo),
 force com `schema = :sim` etc., ou passe um `Dict` próprio.

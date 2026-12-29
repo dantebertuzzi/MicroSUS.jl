@@ -1048,6 +1048,60 @@ end
         end
     end
 
+    @testset "SIA: mês particionado não tem o arquivo base" begin
+        dir = mktempdir()
+        campos = [("PA_SEXO", 'C', 1, 0)]
+        grava(nome, v) = escreve_dbc(joinpath(dir, nome), campos, [[x] for x in v])
+        url(nome) = "file://" * joinpath(dir, nome)
+        grava("TPSP2301a.dbc", ["1", "2"])        # só partições, como PASP2301
+        grava("TPSP2301b.dbc", ["3"])
+        grava("TPSP2301d.dbc", ["9"])             # depois de uma lacuna: ignorada
+        grava("TPPE2301.dbc", ["4"])              # mês inteiro
+        grava("TPRJ2301.dbc", ["5"])              # base e partição: vale a base
+        grava("TPRJ2301a.dbc", ["5"])
+
+        MicroSUS.registrar!(MicroSUS.FonteDATASUS(
+            id = :TESTE_PARTICOES, nome = "Fonte fictícia particionada",
+            periodicidade = :mensal,
+            urls = (uf, ano, mes) -> [url("TP$(uf)2301.dbc")],
+            sufixos = fonte(:SIA_PA).sufixos, anos = 2023:2023))
+        try
+            le(uf) = fetch_datasus(:TESTE_PARTICOES; uf, anos = 2023, meses = 1,
+                                   processar = false, verbose = false)
+            df = @test_logs le(["SP", "PE", "RJ"])       # nenhum aviso de faltante
+            @test df.PA_SEXO == ["1", "2", "3", "4", "5"]
+            @test df.UF_ARQUIVO == ["SP", "SP", "SP", "PE", "RJ"]
+            @test [p.arquivo for p in proveniencia(df)] ==
+                  ["TPSP2301a.dbc", "TPSP2301b.dbc", "TPPE2301.dbc", "TPRJ2301.dbc"]
+            @test le("SP").PA_SEXO == ["1", "2", "3"]    # de novo, do cache
+            @test_logs (:warn,) @test_throws ErrorException le("AC")
+        finally
+            delete!(MicroSUS.FONTES, :TESTE_PARTICOES)
+        end
+
+        # as peças do `baixar(:sia, …)`
+        @test basename.(MicroSUS._baixar_particoes(url("TPSP2301.dbc"); quieto = true)) ==
+              ["TPSP2301a.dbc", "TPSP2301b.dbc"]
+        @test isempty(MicroSUS._baixar_particoes(url("TPAC2301.dbc"); quieto = true))
+        @test_throws ArgumentError MicroSUS._confere_particionado(url("TPSP2301.dbc"))
+        @test MicroSUS._confere_particionado(url("TPAC2301.dbc")) === nothing
+    end
+
+    @testset "detecta_sistema reconhece toda fonte mensal do catálogo" begin
+        for (pref, id) in MicroSUS._FONTE_MENSAL_DO_PREFIXO
+            sis = Symbol(lowercase(split(string(id), '_')[1]))
+            @test haskey(MicroSUS.SCHEMAS, sis)
+            @test MicroSUS.detecta_sistema("$(pref)PE2301.dbc") === sis
+        end
+        @test MicroSUS.detecta_sistema("PASP2301a.dbc") === :sia
+        @test MicroSUS.detecta_sistema("erpe2301.DBF") === :sih
+        # prefixo curto só vale com o nome inteiro
+        @test MicroSUS.detecta_sistema("INTERNACOES.dbf") === nothing
+        @test MicroSUS.detecta_sistema("INXX2301.dbc") === nothing
+        @test MicroSUS.detecta_sistema("DOPE2023.dbc") === :sim
+        @test MicroSUS.detecta_sistema("çã.dbf") === nothing
+    end
+
     @testset "dados preliminares: cache separado, metadado e consolidação" begin
         dir = mktempdir()
         mkpath(joinpath(dir, "FINAIS")); mkpath(joinpath(dir, "PRELIM"))
@@ -1861,6 +1915,17 @@ end
             i = populacao(2023; nivel = :brasil, interpolar = true)
             @test br(2022) < only(i).populacao < br(2024)
             @test occursin("interpolação", only(i).fonte)
+        end
+
+        @testset "Rede (DATASUS) — mês particionado do SIA" begin
+            # o menor mês particionado do FTP (68 MB): o teste das fontes, com
+            # PE no ano mais antigo, só passa por meses de arquivo único
+            df = fetch_datasus(:SIA_PA; uf = "SP", anos = 2011, meses = 12,
+                               colunas = [:PA_UFMUN], verbose = false)
+            arqs = [p.arquivo for p in proveniencia(df)]
+            @test arqs == ["PASP1112a.dbc", "PASP1112b.dbc"]
+            @test nrow(df) == sum(
+                cabecalho(joinpath(MicroSUS._dir_cache(), a)).n_registros for a in arqs)
         end
 
         @testset "Rede (DATASUS) — links de todas as fontes registradas" begin

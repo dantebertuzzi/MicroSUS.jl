@@ -350,6 +350,11 @@ combine(groupby(df, :ANO_ARQUIVO), :PRELIMINAR => first)
 - **SIH/SIA**: `baixar` e `url_arquivo` cobrem a estrutura pós-2008
   (`200801_`); [`fetch_datasus`](@ref) alcança também as pastas de
   1992–2007 / 1994–2007, cujos layouts têm diferenças próprias.
+- **SIA, meses particionados**: os meses grandes de SP, MG, RJ, RS e PR vêm
+  em `PASP2301a.dbc`, `PASP2301b.dbc`, …, sem um `PASP2301.dbc`.
+  [`fetch_datasus`](@ref) e a forma plural de [`baixar`](@ref)
+  (`anos = 2023, meses = 1`) trazem todas as partições; a de um arquivo só
+  (`ano`, `mes`) é erro nesses meses.
 - **CNES**: `baixar(:cnes, ...)` e `url_arquivo(:cnes, ...)` são do `ST`
   (estabelecimentos); as outras tabelas (`:CNES_PF`, `:CNES_LT`,
   `:CNES_EQ`, …) vêm por [`fetch_datasus`](@ref).

@@ -209,6 +209,11 @@ const _PREFIXO_SISTEMA = Dict(
 const _PREFIXO_SINAN = Set(a.prefixo for a in AGRAVOS_SINAN)
 const _RE_ARQUIVO_SINAN = r"^([A-Z]{3,4})BR\d{2}\.DB[CF]$"
 
+# arquivos mensais por UF ({prefixo}{UF}{aamm}, com a partição do SIA). Os
+# prefixos vêm do catálogo (_FONTE_MENSAL_DO_PREFIXO, sources.jl) e só valem
+# com o nome inteiro: "IN" ou "EP" sozinhos casariam com arquivos quaisquer.
+const _RE_ARQUIVO_MENSAL = r"^([A-Z]{2})([A-Z]{2})\d{4}[A-E]?\.DB[CF]$"
+
 """
     detecta_sistema(caminho) -> Union{Nothing,Symbol}
 
@@ -222,7 +227,13 @@ function detecta_sistema(caminho::AbstractString)
     # prefixo tem 3 ou 4 letras, então casa o nome inteiro
     m = match(_RE_ARQUIVO_SINAN, nome)
     m !== nothing && m.captures[1] in _PREFIXO_SINAN && return :sinan
-    return get(_PREFIXO_SISTEMA, nome[1:2], nothing)
+    m = match(_RE_ARQUIVO_MENSAL, nome)
+    if m !== nothing && m.captures[2] in UFS
+        id = get(_FONTE_MENSAL_DO_PREFIXO, m.captures[1], nothing)
+        # :SIH_ER → :sih
+        id === nothing || return Symbol(lowercase(first(split(string(id), '_'))))
+    end
+    return get(_PREFIXO_SISTEMA, first(nome, 2), nothing)
 end
 
 # tipo lógico de um campo, dado o schema resolvido
