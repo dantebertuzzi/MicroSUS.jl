@@ -28,6 +28,8 @@ fixes bump the patch version, following Julia's `^0.x.y` compatibility rules.
   de fontes. **Muda tipos**: em `:SIH_RJ` e `:SIH_ER`, `DT_INTER` e `DT_SAIDA`
   (e `NASC`, no RJ) passam de texto a `Date`, e `ANO_CMPT`, `MES_CMPT` e
   `COD_IDADE` do RJ, a inteiro; as categóricas do schema viram `PooledArray`.
+- `UFS` era definida duas vezes, com o mesmo valor, o que o Julia 1.15 (em
+  desenvolvimento) recusa na precompilação: o pacote não carregava.
 
 ### Changed
 
