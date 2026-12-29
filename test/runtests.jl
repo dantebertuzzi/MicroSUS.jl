@@ -884,7 +884,7 @@ end
 
     @testset "catálogo único dos agravos do SINAN" begin
         ag = agravos_sinan()
-        @test length(ag) == length(MicroSUS.AGRAVOS_SINAN) ≥ 48
+        @test length(ag) == length(MicroSUS.AGRAVOS_SINAN) ≥ 57
         @test allunique(a.agravo for a in ag)
         @test allunique(a.prefixo for a in ag)
         @test all(a -> 2000 ≤ a.ano_inicial ≤ 2025, ag)
@@ -918,6 +918,28 @@ end
             @test fonte(id) isa MicroSUS.FonteDATASUS
         end
         @test occursin("SIFCBR24", url_sinan(:sifilis_congenita; ano = 2024))
+        # prefixos parecidos, agravos diferentes
+        for (a, p) in (:aids_adulto => "AIDA", :aids_crianca => "AIDC",
+                       :hiv_adulto => "HIVA", :hiv_crianca => "HIVC",
+                       :hiv_crianca_exposta => "HIVE", :hiv_gestante => "HIVG",
+                       :creutzfeldt_jakob => "DCRJ", :rotavirus => "ROTA",
+                       :esporotricose_animal => "ESPO")
+            @test basename(url_sinan(a; ano = 2020)) == "$(p)BR20.dbc"
+        end
+    end
+
+    @testset "process_sinan: aids com casos de fora do Sinan, e epizootia" begin
+        # caso do SIM/Siscel: sem ID_AGRAVO nem EVOLUCAO, mas é linha válida
+        aids = DataFrame(ID_AGRAVO = ["B24", ""], CS_SEXO = ["M", "F"],
+                         NU_IDADE_N = ["4030", "4041"], EVOLUCAO = ["2", ""],
+                         ORIGEM = ["1", "3"])
+        p = MicroSUS.processar_fonte(:SINAN_AIDS_ADULTO, aids)
+        @test nrow(p) == 2
+        @test p.CS_SEXO == ["Masculino", "Feminino"] && p.IDADE_ANOS == [30, 41]
+        @test p.EVOLUCAO == ["2", ""] && p.ORIGEM == ["1", "3"]   # códigos crus
+        # sem nenhum campo do núcleo de pessoas
+        epi = DataFrame(ESPECIE = ["1"], G_D = [2])
+        @test MicroSUS.processar_fonte(:SINAN_ESPOROTRICOSE_ANIMAL, epi) == epi
     end
 
     @testset "URLs do FTP" begin
