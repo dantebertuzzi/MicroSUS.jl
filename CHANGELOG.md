@@ -9,6 +9,12 @@ fixes bump the patch version, following Julia's `^0.x.y` compatibility rules.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-28
+
+Só correções. A principal: `fetch_datasus(:SIA_PA)` devolvia resultados
+incompletos para SP, MG, RJ, RS e PR — quem usou essas UFs deve refazer a
+consulta. Atenção também à mudança de tipos em `:SIH_RJ` e `:SIH_ER`.
+
 ### Fixed
 
 - `fetch_datasus(:SIA_PA)` não achava os meses que o DATASUS divide em
@@ -687,7 +693,8 @@ Mudanças que alteram o resultado de código que já existia:
   `capitulo_cid10`, `eh_agressao`, `decodifica_idade_sim` and
   `decodifica_idade_sinan`.
 
-[Unreleased]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/dantebertuzzi/MicroSUS.jl/compare/v0.4.0...v0.4.1
